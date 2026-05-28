@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ISL Converter - Indian Sign Language</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>ISL Converter</h1>
+            <p>Convert English speech and text to Indian Sign Language</p>
+        </header>
+
+        <!-- Input Methods -->
+        <div class="input-section">
+            <!-- Speech Input -->
+            <div class="card">
+                <div class="card-header">
+                    <h2>🎤 Speech Input</h2>
+                    <p>Record your voice and convert speech to ISL</p>
+                </div>
+                <div class="card-content">
+                    <button id="recordBtn" class="btn btn-primary">
+                        <span id="recordIcon">🎤</span>
+                        <span id="recordText">Start Recording</span>
+                    </button>
+                    
+                    <div id="transcriptSection" class="transcript-section" style="display: none;">
+                        <p><strong>Transcript:</strong></p>
+                        <div id="transcript" class="transcript-box"></div>
+                        <button id="convertSpeechBtn" class="btn btn-secondary">Convert to ISL</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Text Input -->
+            <div class="card">
+                <div class="card-header">
+                    <h2>✏️ Text Input</h2>
+                    <p>Type your message and convert text to ISL</p>
+                </div>
+                <div class="card-content">
+                    <textarea id="textInput" placeholder="Type your message here..." rows="4"></textarea>
+                    <button id="convertTextBtn" class="btn btn-secondary">Convert to ISL</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Results Section -->
+        <div id="resultsSection" class="results-section" style="display: none;">
+            <div class="card">
+                <div class="card-header">
+                    <h2>ISL Conversion Result</h2>
+                    <p>Your message converted to Indian Sign Language grammar</p>
+                </div>
+                <div class="card-content">
+                    <div class="result-grid">
+                        <div class="result-item">
+                            <p><strong>Original Text:</strong></p>
+                            <div id="originalText" class="result-box"></div>
+                        </div>
+                        <div class="result-item">
+                            <p><strong>ISL Grammar:</strong></p>
+                            <div id="islGrammar" class="result-box isl-grammar"></div>
+                        </div>
+                    </div>
+
+                    <!-- ISL Tokens -->
+                    <div class="tokens-section">
+                        <p><strong>ISL Signs (<span id="videoCount">0</span> available):</strong></p>
+                        <div id="islTokens" class="tokens-container"></div>
+                    </div>
+
+                    <!-- Missing Tokens -->
+                    <div id="missingSection" class="missing-section" style="display: none;">
+                        <p><strong>Missing Signs:</strong></p>
+                        <div id="missingTokens" class="tokens-container"></div>
+                    </div>
+
+                    <!-- Video Player Controls -->
+                    <div id="videoControls" class="video-controls" style="display: none;">
+                        <button id="playBtn" class="btn btn-primary">
+                            <span id="playIcon">▶️</span>
+                            <span id="playText">Play ISL Sequence</span>
+                        </button>
+                        <button id="resetBtn" class="btn btn-outline">🔄 Reset</button>
+                    </div>
+
+                    <!-- Current Video Display -->
+                    <div id="videoDisplay" class="video-display" style="display: none;">
+                        <p id="currentVideoText">Currently showing: <span id="currentWord"></span></p>
+                        <div class="video-container">
+                            <video id="islVideo" width="600" height="400" controls muted>
+                                <source id="videoSource" src="" type="video/mp4">
+                                Your browser does not support the video tag.
+                            </video>
+                        </div>
+                        <div class="video-info">
+                            <p id="videoDescription"></p>
+                            <p id="videoProgress" class="video-progress"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Instructions -->
+        <div class="card instructions">
+            <div class="card-header">
+                <h2>How to Use</h2>
+            </div>
+            <div class="card-content">
+                <ol>
+                    <li>Choose either speech input (click "Start Recording") or text input</li>
+                    <li>For speech: speak clearly and click "Stop Recording" when done</li>
+                    <li>For text: type your message in the text area</li>
+                    <li>Click "Convert to ISL" to see the sign language translation</li>
+                    <li>Click "Play ISL Sequence" to see the signs in order</li>
+                    <li>Green badges show available signs, red badges show missing signs</li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- Status Messages -->
+        <div id="statusMessage" class="status-message" style="display: none;"></div>
+    </div>
+
+    <!-- Attach JS -->
+    <script src="/static/script.js"></script>
+</body>
+</html>
